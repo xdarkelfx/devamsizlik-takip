@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Devamsızlık Takip - Öğretmen Paneli">
+  <title>Öğretmen Paneli — Devamsızlık Takip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebarContainer"></div>
+    <main class="main-content" id="mainContent">
+      <div id="mobileHeaderContainer"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Yoklama Al</h1>
+          <p class="page-subtitle">Devamsız öğrencileri işaretleyip kaydedin</p>
+        </div>
+      </div>
+
+      <!-- Sınıf ve Tarih Seçimi -->
+      <div class="filters-bar">
+        <div class="form-group" style="margin:0;flex:1;min-width:180px;">
+          <label for="classSelect">Sınıf</label>
+          <select id="classSelect" class="form-input" onchange="loadStudentsForAttendance()">
+            <option value="">Sınıf seçin...</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;min-width:180px;">
+          <label for="dateSelect">Tarih</label>
+          <input type="date" id="dateSelect" class="form-input" onchange="loadStudentsForAttendance()">
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:var(--space-sm);">
+          <button class="btn btn-primary" onclick="saveAttendance()" id="saveBtn" disabled>
+            💾 Kaydet
+          </button>
+        </div>
+      </div>
+
+      <!-- İstatistik -->
+      <div class="stats-grid" id="attendanceStats" style="display:none;">
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-content">
+            <div class="stat-value" id="presentCount">0</div>
+            <div class="stat-label">Gelen</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">❌</div>
+          <div class="stat-content">
+            <div class="stat-value" id="absentCount">0</div>
+            <div class="stat-label">Gelmeyen</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">👩‍🎓</div>
+          <div class="stat-content">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">Toplam</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Öğrenci Listesi -->
+      <div id="studentListArea">
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <p>Sınıf seçerek yoklama almaya başlayın</p>
+          <p style="margin-top:8px;font-size:var(--font-size-xs);">Gelmeyen öğrencilere tıklayarak devamsız olarak işaretleyin</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/teacher.js"></script>
+</body>
+</html>

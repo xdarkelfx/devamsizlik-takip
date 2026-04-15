@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Devamsızlık Takip - Raporlar">
+  <title>Raporlar — Devamsızlık Takip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebarContainer"></div>
+    <main class="main-content" id="mainContent">
+      <div id="mobileHeaderContainer"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Raporlar</h1>
+          <p class="page-subtitle">Devamsızlık kayıtlarını sınıf ve öğrenci bazlı inceleyin</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-success" onclick="exportExcel()">📥 Excel'e Aktar</button>
+        </div>
+      </div>
+
+      <!-- Filtreler -->
+      <div class="filters-bar">
+        <div class="form-group" style="margin:0;min-width:160px;">
+          <label for="reportClassSelect">Sınıf</label>
+          <select id="reportClassSelect" class="form-input" onchange="loadReport()">
+            <option value="">Tüm Sınıflar</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;min-width:160px;">
+          <label for="startDate">Başlangıç</label>
+          <input type="date" id="startDate" class="form-input" onchange="loadReport()">
+        </div>
+        <div class="form-group" style="margin:0;min-width:160px;">
+          <label for="endDate">Bitiş</label>
+          <input type="date" id="endDate" class="form-input" onchange="loadReport()">
+        </div>
+        <div class="form-group" style="margin:0;min-width:200px;">
+          <label for="studentSearch">Öğrenci Ara</label>
+          <input type="text" id="studentSearch" class="form-input" placeholder="İsim yazın..." oninput="searchStudent(this.value)">
+        </div>
+      </div>
+
+      <!-- Özet İstatistikler -->
+      <div class="stats-grid" id="reportStats"></div>
+
+      <!-- Tabs -->
+      <div class="tabs" id="reportTabs">
+        <button class="tab active" onclick="switchReportTab('list')">📋 Devamsızlık Listesi</button>
+        <button class="tab" onclick="switchReportTab('classReport')">📊 Sınıf Raporu</button>
+        <button class="tab" onclick="switchReportTab('studentDetail')">👩‍🎓 Öğrenci Detayı</button>
+      </div>
+
+      <!-- Devamsızlık Listesi -->
+      <div class="tab-content active" id="reportTab-list">
+        <div class="card">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Sınıf</th>
+                  <th>Öğrenci No</th>
+                  <th>Ad Soyad</th>
+                  <th>Kaydeden</th>
+                </tr>
+              </thead>
+              <tbody id="absenceListBody">
+                <tr><td colspan="5"><div class="loading-spinner"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sınıf Raporu -->
+      <div class="tab-content" id="reportTab-classReport">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="classReportTitle">Sınıf seçin</h2>
+          </div>
+          <div id="classReportContent">
+            <div class="empty-state">
+              <div class="empty-icon">📊</div>
+              <p>Filtreden bir sınıf seçerek raporu görüntüleyin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Öğrenci Detay -->
+      <div class="tab-content" id="reportTab-studentDetail">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="studentDetailTitle">Öğrenci seçin</h2>
+          </div>
+          <div id="studentSearchResults" style="display:none;margin-bottom:var(--space-lg);"></div>
+          <div id="studentDetailContent">
+            <div class="empty-state">
+              <div class="empty-icon">👩‍🎓</div>
+              <p>Yukarıdaki arama kutusundan öğrenci ismi arayın</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

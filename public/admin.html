@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Devamsızlık Takip - Yönetim Paneli">
+  <title>Yönetim Paneli — Devamsızlık Takip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebarContainer"></div>
+    <main class="main-content" id="mainContent">
+      <div id="mobileHeaderContainer"></div>
+
+      <!-- TABS -->
+      <div class="tabs" id="mainTabs">
+        <button class="tab active" data-section="dashboard" onclick="switchSection('dashboard')">📊 Anlık Durum</button>
+        <button class="tab" data-section="manage" onclick="switchSection('manage')">⚙️ Sınıf & Öğretmen Yönetimi</button>
+      </div>
+
+      <!-- ==================== DASHBOARD SECTION ==================== -->
+      <div class="tab-content active" id="section-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Anlık Devamsızlık Durumu</h1>
+            <p class="page-subtitle" id="dashDate"></p>
+          </div>
+          <div class="live-indicator">
+            <span class="live-dot"></span> CANLI — 15sn'de bir yenilenir
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <!-- JS ile doldurulacak -->
+        </div>
+
+        <div class="card" style="margin-bottom:var(--space-lg);">
+          <div class="card-header">
+            <h2 class="card-title">Sınıf Bazlı Devamsızlık</h2>
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="classSummaryTable">
+              <thead>
+                <tr>
+                  <th>Sınıf</th>
+                  <th>Toplam Öğrenci</th>
+                  <th>Devamsız</th>
+                  <th>Gelen</th>
+                  <th>Devamsızlık Oranı</th>
+                </tr>
+              </thead>
+              <tbody id="classSummaryBody">
+                <tr><td colspan="5" class="empty-state"><p>Veri yükleniyor...</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bugünkü Devamsızlıklar</h2>
+            <span class="badge badge-red" id="todayAbsentCount">0</span>
+          </div>
+          <div class="absence-timeline" id="absenceTimeline">
+            <div class="empty-state">
+              <div class="empty-icon">✅</div>
+              <p>Bugün henüz devamsızlık kaydı yok</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MANAGE SECTION ==================== -->
+      <div class="tab-content" id="section-manage">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Sınıf & Öğretmen Yönetimi</h1>
+            <p class="page-subtitle">Sınıf oluşturun, öğrenci listesi yükleyin, öğretmen hesapları açın</p>
+          </div>
+        </div>
+
+        <!-- Sub-tabs -->
+        <div class="tabs" id="manageTabs">
+          <button class="tab active" onclick="switchManageTab('classes')">🏫 Sınıflar</button>
+          <button class="tab" onclick="switchManageTab('teachers')">👩‍🏫 Öğretmenler</button>
+        </div>
+
+        <!-- CLASSES MANAGEMENT -->
+        <div class="tab-content active" id="manageTab-classes">
+          <div style="display:flex; gap:var(--space-md); margin-bottom:var(--space-lg); flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openAddClassModal()">+ Yeni Sınıf</button>
+          </div>
+
+          <div id="classesManageList">
+            <div class="loading-spinner"></div>
+          </div>
+        </div>
+
+        <!-- TEACHERS MANAGEMENT -->
+        <div class="tab-content" id="manageTab-teachers">
+          <div style="display:flex; gap:var(--space-md); margin-bottom:var(--space-lg); flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openAddTeacherModal()">+ Yeni Öğretmen</button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ad Soyad</th>
+                  <th>Kullanıcı Adı</th>
+                  <th>Atanan Sınıflar</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="teachersBody">
+                <tr><td colspan="4"><div class="loading-spinner"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Sınıf Ekle Modal -->
+  <div class="modal-overlay" id="addClassModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Yeni Sınıf Ekle</h3>
+        <button class="modal-close" onclick="closeModal('addClassModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="className">Sınıf Adı</label>
+        <input type="text" id="className" class="form-input" placeholder="Örn: 9-A, 10-B, 11-C">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('addClassModal')">İptal</button>
+        <button class="btn btn-primary" onclick="addClass()">Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Öğrenci Yükle Modal -->
+  <div class="modal-overlay" id="uploadStudentsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Öğrenci Listesi Yükle</h3>
+        <button class="modal-close" onclick="closeModal('uploadStudentsModal')">✕</button>
+      </div>
+      <p style="color:var(--text-secondary);font-size:var(--font-size-sm);margin-bottom:var(--space-md);">
+        Sınıf: <strong id="uploadClassName" style="color:var(--accent-primary-hover);"></strong>
+      </p>
+      <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-icon">📄</div>
+        <p>Dosya seçmek için tıklayın</p>
+        <p class="upload-hint">Excel (.xlsx, .xls) veya CSV dosyası — Format: Öğrenci No | Ad Soyad</p>
+      </div>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFileSelected(this)">
+      <p id="selectedFileName" style="margin-top:var(--space-sm);font-size:var(--font-size-sm);color:var(--accent-success);display:none;"></p>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('uploadStudentsModal')">İptal</button>
+        <button class="btn btn-success" id="uploadBtn" onclick="uploadStudents()" disabled>Yükle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Öğretmen Ekle Modal -->
+  <div class="modal-overlay" id="addTeacherModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Yeni Öğretmen Ekle</h3>
+        <button class="modal-close" onclick="closeModal('addTeacherModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="teacherName">Ad Soyad</label>
+        <input type="text" id="teacherName" class="form-input" placeholder="Öğretmenin adı soyadı">
+      </div>
+      <div class="form-group">
+        <label for="teacherUsername">Kullanıcı Adı</label>
+        <input type="text" id="teacherUsername" class="form-input" placeholder="Giriş için kullanıcı adı">
+      </div>
+      <div class="form-group">
+        <label for="teacherPassword">Şifre</label>
+        <input type="password" id="teacherPassword" class="form-input" placeholder="Giriş şifresi">
+      </div>
+      <div class="form-group">
+        <label>Atanacak Sınıflar</label>
+        <div class="chip-group" id="classChips">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('addTeacherModal')">İptal</button>
+        <button class="btn btn-primary" onclick="addTeacher()">Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sınıf Öğrenci Listesi Modal -->
+  <div class="modal-overlay" id="studentListModal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="studentListTitle">Öğrenci Listesi</h3>
+        <button class="modal-close" onclick="closeModal('studentListModal')">✕</button>
+      </div>
+      <div id="studentListContent">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

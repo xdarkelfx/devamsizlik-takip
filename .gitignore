@@ -1,0 +1,15 @@
+# Bağımlılıklar
+node_modules/
+
+# Ortam değişkenleri
+.env
+
+# Veritabanı (yerel geliştirme)
+*.db
+
+# Yüklenen dosyalar
+uploads/
+
+# OS dosyaları
+.DS_Store
+Thumbs.db

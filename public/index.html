@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Öğrenci Devamsızlık Takip Sistemi - Giriş">
+  <title>Devamsızlık Takip Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="/images/logo.png" alt="Okul Logosu" class="login-logo-img">
+        <h1>Devamsızlık Takip</h1>
+        <p>Öğrenci devamsızlık yönetim sistemi</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Kullanıcı Adı</label>
+          <input type="text" id="username" class="form-input" placeholder="Kullanıcı adınızı girin" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Şifre</label>
+          <input type="password" id="password" class="form-input" placeholder="Şifrenizi girin" autocomplete="current-password" required>
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-full btn-lg">
+          Giriş Yap
+        </button>
+      </form>
+
+      <p style="text-align:center; margin-top:24px; color:var(--text-muted); font-size:var(--font-size-xs);">
+        tugsat-2026
+      </p>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
